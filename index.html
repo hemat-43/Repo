@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pro Reporting Web</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            text-align: center;
+            background: #020617;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.3);
+        }
+
+        h1 {
+            margin-bottom: 30px;
+            color: #38bdf8;
+        }
+
+        .report-btn {
+            font-size: 22px;
+            padding: 20px 50px;
+            background: linear-gradient(90deg, #06b6d4, #3b82f6);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .report-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px #38bdf8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Pro Reporting Web</h1>
+        <button class="report-btn" onclick="sendEmail()">
+            Report Telegram Abuse
+        </button>
+    </div>
+
+    <script>
+        function sendEmail() {
+            const email = "abuse@telegram.org";
+
+            const subject = encodeURIComponent(
+                "Report of Scam, Phishing, and Malicious Activity on Telegram"
+            );
+
+            const body = encodeURIComponent(
+`Dear Telegram Abuse Team,
+
+I am writing to report a Telegram user involved in suspicious and harmful activities, including scam bot creation, phishing attempts, and other malicious behavior that violates Telegram’s Terms of Service.
+
+User details are as follows:
+
+- Username: @DevZ4K
+- User ID: 8303716457
+
+This user is reportedly creating and distributing scam bots, engaging in phishing activities, and misleading users for fraudulent purposes. Their actions pose a serious risk to Telegram users and the safety of the platform.
+
+I kindly request that you investigate this account and take appropriate action if these violations are confirmed.
+
+Thank you for your time and support in keeping Telegram safe.
+
+Sincerely,
+[Kinghemat43]`
+            );
+
+            window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+        }
+    </script>
+
+</body>
+</html> 
